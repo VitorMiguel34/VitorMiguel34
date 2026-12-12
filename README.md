@@ -8,6 +8,10 @@
   <strong>Python • Automações • Dados • Machine Learning</strong>
 </p>
 
+<p align="center">
+  <a href="https://victor-miguel.vercel.app/"><strong>Conheça meu portfólio ↗</strong></a>
+</p>
+
 ---
 
 ## 📌 Sobre

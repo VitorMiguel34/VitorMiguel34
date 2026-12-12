@@ -361,3 +361,73 @@ article {
     padding: 16px;
   }
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes drift {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-aos="fade-up"] {
+    transform: translateY(20px);
+  }
+  nav.expanded {
+    animation: rise 180ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  }
+  .orbit i {
+    animation: drift 4s ease-in-out infinite;
+  }
+  .orbit i:nth-child(2) {
+    animation-delay: -1.3s;
+  }
+  .orbit i:last-child {
+    animation-delay: -2.6s;
+  }
+  .social a,
+  .btn svg,
+  .grid > [data-aos] > article {
+    transition:
+      transform 200ms ease-out,
+      color 200ms,
+      border-color 200ms;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .grid > [data-aos] > article:hover,
+    .social a:hover {
+      transform: translateY(-4px);
+      border-color: #639fff80;
+    }
+    .primary:hover svg {
+      transform: translateY(3px);
+    }
+    .contact:hover svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  body [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+}

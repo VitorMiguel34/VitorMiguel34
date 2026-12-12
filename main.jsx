@@ -1,6 +1,8 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import portrait from "./me.jpeg";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "./style.css";
 
 import "@fontsource-variable/manrope";
@@ -98,7 +100,25 @@ function Header() {
   );
 }
 
+function RevealCard({ delay = 0, children }) {
+  return (
+    <div data-aos="fade-up" data-aos-delay={delay} className="min-w-0">
+      <article className={card + " h-full"}>{children}</article>
+    </div>
+  );
+}
+
 function Portfolio() {
+  React.useEffect(() => {
+    AOS.init({
+      once: true,
+      offset: 24,
+      duration: 550,
+      easing: "ease-out-cubic",
+    });
+    document.fonts.ready.then(() => AOS.refresh());
+  }, []);
+
   return (
     <div>
       <a className="sr-only focus:not-sr-only" href="#home">
@@ -109,16 +129,18 @@ function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap intro">
             <div>
-              <h1 id="hero-title">
+              <h1 id="hero-title" data-aos="fade-up">
                 Victor Miguel<span>.</span>
               </h1>
-              <p className="role">Desenvolvedor Python &amp; IA</p>
-              <p className="summary">
+              <p className="role" data-aos="fade-up" data-aos-delay="100">
+                Desenvolvedor Python &amp; IA
+              </p>
+              <p className="summary" data-aos="fade-up" data-aos-delay="150">
                 Desenvolvo APIs, automações e sistemas backend com Python. Uso
                 inteligência artificial para transformar dados em soluções para
                 o dia a dia.
               </p>
-              <div className="buttons">
+              <div className="buttons" data-aos="fade-up" data-aos-delay="200">
                 <a className="btn primary" href="#projects">
                   Ver projetos <ArrowDown size={18} />
                 </a>
@@ -126,7 +148,7 @@ function Portfolio() {
                   <Mail size={18} /> Entrar em contato
                 </a>
               </div>
-              <div className="social">
+              <div className="social" data-aos="fade-up" data-aos-delay="250">
                 <a href="https://github.com/VitorMiguel34" aria-label="GitHub">
                   <FaGithub />
                 </a>
@@ -144,7 +166,7 @@ function Portfolio() {
                 </a>
               </div>
             </div>
-            <figure>
+            <figure data-aos="zoom-in" data-aos-delay="150">
               <img src={portrait} alt="Retrato de Victor Miguel" />
               <div aria-hidden="true" className="orbit">
                 <i>
@@ -163,6 +185,7 @@ function Portfolio() {
 
         <section className={section} id="about" aria-labelledby="about-title">
           <div
+            data-aos="fade-up"
             className={`${wrap} grid gap-6 md:grid-cols-[1fr_1.25fr] md:gap-14`}
           >
             <div>
@@ -177,18 +200,19 @@ function Portfolio() {
             <div className="space-y-4 leading-7 text-slate-300">
               <p>
                 Curso Desenvolvimento de Sistemas no Campus Maceió do Instituto
-                Federal de Alagoas (IFAL). Tenho interesse especial em ciência de
-                dados e aprofundei meus conhecimentos na área por meio do Novo
-                Ensino Suplementar (NES) da Universidade Federal de Alagoas (UFAL).
+                Federal de Alagoas (IFAL). Tenho interesse especial em ciência
+                de dados e aprofundei meus conhecimentos na área por meio do
+                Novo Ensino Suplementar (NES) da Universidade Federal de Alagoas
+                (UFAL).
               </p>
               <p>
                 Em projetos de software, desenvolvi APIs, trabalhei com bancos
                 de dados e escrevi testes automatizados. Aplico programação
-                estruturada e matemática em soluções de
-                backend e inteligência artificial. Participo de projetos
-                práticos e acadêmicos de engenharia de software, com atenção à
-                arquitetura limpa, ao código legível, à otimização de desempenho
-                e à integração contínua.
+                estruturada e matemática em soluções de backend e inteligência
+                artificial. Participo de projetos práticos e acadêmicos de
+                engenharia de software, com atenção à arquitetura limpa, ao
+                código legível, à otimização de desempenho e à integração
+                contínua.
               </p>
             </div>
           </div>
@@ -200,11 +224,12 @@ function Portfolio() {
             <h2
               className="text-3xl leading-tight tracking-tight sm:text-5xl"
               id="skills-title"
+              data-aos="fade-up"
             >
               Tecnologias
             </h2>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <article className={card}>
+              <RevealCard>
                 <h3 className="text-xl leading-snug tracking-tight">
                   Linguagens
                 </h3>
@@ -214,8 +239,8 @@ function Portfolio() {
                   <li>TypeScript</li>
                   <li>HTML/CSS</li>
                 </ul>
-              </article>
-              <article className={card}>
+              </RevealCard>
+              <RevealCard delay={50}>
                 <h3 className="text-xl leading-snug tracking-tight">
                   Frameworks e ferramentas
                 </h3>
@@ -225,8 +250,8 @@ function Portfolio() {
                   <li>Node.js</li>
                   <li>Tailwind CSS</li>
                 </ul>
-              </article>
-              <article className={card}>
+              </RevealCard>
+              <RevealCard delay={100}>
                 <h3 className="text-xl leading-snug tracking-tight">
                   Bibliotecas e IA
                 </h3>
@@ -236,8 +261,8 @@ function Portfolio() {
                   <li>Scikit-learn</li>
                   <li>TensorFlow</li>
                 </ul>
-              </article>
-              <article className={card}>
+              </RevealCard>
+              <RevealCard delay={150}>
                 <h3 className="text-xl leading-snug tracking-tight">
                   Versionamento
                 </h3>
@@ -245,7 +270,7 @@ function Portfolio() {
                   <li>Git</li>
                   <li>GitHub</li>
                 </ul>
-              </article>
+              </RevealCard>
             </div>
           </div>
         </section>
@@ -260,10 +285,14 @@ function Portfolio() {
             <h2
               className="text-3xl leading-tight tracking-tight sm:text-5xl"
               id="experience-title"
+              data-aos="fade-up"
             >
               Trajetória e projetos
             </h2>
-            <article className="mt-7 border-l-2 border-blue-400 pl-5 [&>p:last-child]:mt-2 [&>p:last-child]:text-slate-300">
+            <article
+              data-aos="fade-up"
+              className="mt-7 border-l-2 border-blue-400 pl-5 [&>p:last-child]:mt-2 [&>p:last-child]:text-slate-300"
+            >
               <p className={eyebrow}>
                 <time dateTime="2025">2025</time> – Presente
               </p>
@@ -279,28 +308,23 @@ function Portfolio() {
             <div
               className="mt-10 [&>p]:mt-2 [&>p]:text-slate-300"
               id="projects"
+              data-aos="fade-up"
             >
-              <h3 className="text-xl leading-snug tracking-tight">
-                Projetos
-              </h3>
-              <p>
-                Plataformas web desenvolvidas com Python e Django.
-              </p>
+              <h3 className="text-xl leading-snug tracking-tight">Projetos</h3>
+              <p>Plataformas web desenvolvidas com Python e Django.</p>
             </div>
-            <div className="mt-7 grid gap-4 lg:grid-cols-3 [&>article]:bg-linear-to-br [&>article]:from-blue-950/50 [&_article_p]:mt-3 [&_article_p]:leading-7 [&_article_p]:text-slate-300">
-              <article className={card}>
+            <div className="mt-7 grid gap-4 lg:grid-cols-3 [&_article]:bg-linear-to-br [&_article]:from-blue-950/50 [&_article_p]:mt-3 [&_article_p]:leading-7 [&_article_p]:text-slate-300">
+              <RevealCard>
                 <time className={eyebrow + " block"}>2025</time>
-                <h3 className="text-xl leading-snug tracking-tight">
-                  Canguru
-                </h3>
+                <h3 className="text-xl leading-snug tracking-tight">Canguru</h3>
                 <p>
                   O Canguru facilita o acesso de mães de bebês prematuros a
                   informações e orientações sobre os cuidados diários com os
                   recém-nascidos. O objetivo é apoiar as mães e promover o
                   bem-estar dos bebês.
                 </p>
-              </article>
-              <article className={card}>
+              </RevealCard>
+              <RevealCard delay={50}>
                 <time className={eyebrow + " block"}>2026</time>
                 <h3 className="text-xl leading-snug tracking-tight">
                   SigmaChallenge
@@ -308,23 +332,21 @@ function Portfolio() {
                 <p>
                   O SigmaChallenge permite organizar e conduzir o processo
                   seletivo do ETAPA SigmaCamp. Realizado em Valinhos (SP), esse
-                  programa de imersão científica reúne professores e pesquisadores
-                  de todo o mundo nas áreas de ciência, tecnologia, engenharia e
-                  matemática (STEM).
+                  programa de imersão científica reúne professores e
+                  pesquisadores de todo o mundo nas áreas de ciência,
+                  tecnologia, engenharia e matemática (STEM).
                 </p>
-              </article>
-              <article className={card}>
+              </RevealCard>
+              <RevealCard delay={100}>
                 <time className={eyebrow + " block"}>2026</time>
-                <h3 className="text-xl leading-snug tracking-tight">
-                  Olimpo
-                </h3>
+                <h3 className="text-xl leading-snug tracking-tight">Olimpo</h3>
                 <p>
                   O Olimpo centraliza as informações das turmas e ajuda a
-                  organizar as atividades acadêmicas. A plataforma simplifica
-                  a gestão de programas educacionais como o NUTI e o Novo
-                  Ensino Suplementar (NES).
+                  organizar as atividades acadêmicas. A plataforma simplifica a
+                  gestão de programas educacionais como o NUTI e o Novo Ensino
+                  Suplementar (NES).
                 </p>
-              </article>
+              </RevealCard>
             </div>
           </div>
         </section>
@@ -335,6 +357,7 @@ function Portfolio() {
           aria-labelledby="contact-title"
         >
           <div
+            data-aos="fade-up"
             className={`${wrap} ${card} grid items-center gap-6 border-blue-300/20! bg-blue-950/45! lg:grid-cols-[1.2fr_1fr] lg:[&>div:last-child]:justify-end`}
           >
             <div>

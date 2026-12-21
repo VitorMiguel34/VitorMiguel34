@@ -1,0 +1,42 @@
+name: Atualizar Estatísticas do GitHub
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # Roda todo dia às 6h UTC (3h da manhã no Brasil)
+  workflow_dispatch: # Permite rodar manualmente
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Gerar card de estatísticas
+        uses: anuraghazra/github-readme-stats-action@v1
+        with:
+          username: VitorMiguel34
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          card: stats
+          options: show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true
+          path: profile/stats.svg
+
+      - name: Gerar card de linguagens
+        uses: anuraghazra/github-readme-stats-action@v1
+        with:
+          username: VitorMiguel34
+          token: ${{ secrets.GH_STATS_TOKEN }}
+          card: top-langs
+          options: layout=compact&theme=tokyonight&hide_border=true&count_private=true
+          path: profile/top-langs.svg
+
+      - name: Salvar e fazer commit dos SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/
+          git commit -m "chore: atualizar estatísticas do GitHub" || exit 0
+          git push

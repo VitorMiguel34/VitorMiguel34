@@ -18,13 +18,13 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Baixar o gerador oficial github-readme-stats
         run: |
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
           cd /tmp/grs
-          npm ci --omit=dev
+          npm ci --omit=dev --ignore-scripts
 
       - name: Gerar SVGs (stats e top-langs)
         env:

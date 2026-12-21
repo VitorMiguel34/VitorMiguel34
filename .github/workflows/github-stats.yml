@@ -2,7 +2,7 @@ name: Atualizar Estatísticas do GitHub
 
 on:
   schedule:
-    - cron: "0 6 * * *" # Roda todo dia às 6h UTC (3h da manhã no Brasil)
+    - cron: "0 6 * * *" # Roda todo dia às 6h UTC (3h no Brasil)
   workflow_dispatch: # Permite rodar manualmente
 
 permissions:
@@ -12,26 +12,58 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar repositório
+      - name: Baixar seu repositório
         uses: actions/checkout@v4
 
-      - name: Gerar card de estatísticas
-        uses: anuraghazra/github-readme-stats-action@v1
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
-          username: VitorMiguel34
-          token: ${{ secrets.GH_STATS_TOKEN }}
-          card: stats
-          options: show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true
-          path: profile/stats.svg
+          node-version: "20"
 
-      - name: Gerar card de linguagens
-        uses: anuraghazra/github-readme-stats-action@v1
-        with:
-          username: VitorMiguel34
-          token: ${{ secrets.GH_STATS_TOKEN }}
-          card: top-langs
-          options: layout=compact&theme=tokyonight&hide_border=true&count_private=true
-          path: profile/top-langs.svg
+      - name: Baixar o gerador oficial github-readme-stats
+        run: |
+          git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+          cd /tmp/grs
+          npm ci --omit=dev
+
+      - name: Gerar SVGs (stats e top-langs)
+        env:
+          PAT_1: ${{ secrets.GH_STATS_TOKEN }}
+        run: |
+          mkdir -p profile
+          node -e '
+            const fs = require("fs");
+            const statsCard = require("/tmp/grs/api/index.js").default;
+            const topLangs = require("/tmp/grs/api/top-langs.js").default;
+
+            const makeRes = (outPath) => ({
+              setHeader: () => {},
+              send: (data) => { fs.writeFileSync(outPath, data); }
+            });
+
+            (async () => {
+              await statsCard({
+                query: {
+                  username: "VitorMiguel34",
+                  show_icons: "true",
+                  theme: "tokyonight",
+                  hide_border: "true",
+                  include_all_commits: "true",
+                  count_private: "true"
+                }
+              }, makeRes("profile/stats.svg"));
+
+              await topLangs({
+                query: {
+                  username: "VitorMiguel34",
+                  layout: "compact",
+                  theme: "tokyonight",
+                  hide_border: "true",
+                  count_private: "true"
+                }
+              }, makeRes("profile/top-langs.svg"));
+            })();
+          '
 
       - name: Salvar e fazer commit dos SVGs
         run: |

@@ -57,8 +57,9 @@ Sou desenvolvedor em formação com foco em **Python** e sólido interesse em au
 ## 📊 Estatísticas do GitHub
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=VitorMiguel34&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&cache_seconds=1800" alt="Estatísticas do GitHub" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=VitorMiguel34&layout=compact&theme=tokyonight&hide_border=true&count_private=true&cache_seconds=1800" alt="Linguagens mais usadas" />
+  <p align="center">
+  <img height="165" src="./profile/stats.svg" alt="Estatísticas do GitHub" />
+  <img height="165" src="./profile/top-langs.svg" alt="Linguagens mais usadas" />
 </p>
 
 <p align="center">

@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="pt-BR" class="scheme-dark motion-safe:scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Victor Miguel, desenvolvedor focado em Python, Inteligência Artificial e sistemas backend robustos.">
-  <meta name="theme-color" content="#080c14">
-  <title>Victor Miguel | Desenvolvedor Python &amp; IA</title>
-</head>
-<body class="bg-[#080c14] font-[Manrope,system-ui,sans-serif] text-slate-100 antialiased">
-  <div id="root"></div>
-  <script type="module" src="/main.jsx"></script>
-</body>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfólio de Victor Miguel, desenvolvedor Python e IA. Conheça meus projetos de backend, automação e dados, minha formação no IFAL e meus estudos na UFAL."
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Victor Miguel | Desenvolvedor Python &amp; IA</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#0f172a";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
 </html>
